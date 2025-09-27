@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Insurance Premium Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>💉 ShotSpot – Insurance Premium Predictor</h1>
+  </header>
+
+  <div class="container">
+    <form method="POST">
+      <label>Age:</label>
+      <input type="number" name="Age" required>
+
+      <label>Diabetes:</label>
+      <select name="Diabetes" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label>Blood Pressure Problems:</label>
+      <select name="BloodPressureProblems" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label>Any Transplants:</label>
+      <select name="AnyTransplants" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label>Any Chronic Diseases:</label>
+      <select name="AnyChronicDiseases" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label>Height (cm):</label>
+      <input type="number" step="0.1" name="Height" required>
+
+      <label>Weight (kg):</label>
+      <input type="number" step="0.1" name="Weight" required>
+
+      <label>Known Allergies:</label>
+      <select name="KnownAllergies" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label>History of Cancer in Family:</label>
+      <select name="HistoryOfCancerInFamily" required>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label>Number of Major Surgeries:</label>
+      <input type="number" name="NumberOfMajorSurgeries" required>
+
+      <button type="submit">Predict Premium</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+        <h2>Estimated Premium: <span>₹ {{ prediction }}</span></h2>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
